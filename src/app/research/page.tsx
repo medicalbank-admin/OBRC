@@ -1,7 +1,15 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowUpRight, Search, FileText } from "lucide-react";
 import { PageHero } from "@/components/page-hero";
-export const metadata: Metadata = { title: "Research Repository" };
-const types = ["Original research","Review articles","Scoping & systematic reviews","Study protocols","Case reports","Datasets & resources"];
-export default function ResearchPage(){return <main><PageHero eyebrow="SCHOLARLY WORK" title="OBRC Research Repository" description="A discoverable collection of research outputs across biomedical, health and related life sciences. Public records will include clear authorship, source and review-status information."/><section className="content-section"><div className="container"><div className="repository-toolbar"><div><p className="eyebrow">EXPLORE THE COLLECTION</p><h2 className="content-title">Research and scholarly outputs</h2></div><span className="repository-status">Repository launch in progress</span></div><div className="search-placeholder"><Search size={18}/><span>Search by title, author, DOI or keyword</span><span className="search-hint">Search will be enabled with repository data</span></div><div className="info-grid">{types.map((t,i)=><article className="info-card" key={t}><span>COLLECTION 0{i+1}</span><h3>{t}</h3><p>Eligible scholarly work with transparent record details and access information.</p></article>)}</div><div className="empty-state"><div className="empty-icon"><FileText size={25}/></div><h3>The repository is being prepared</h3><p>OBRC is building its submission and review workflow. Public research records will appear here after metadata and sharing permissions have been checked.</p><Link href="/submit" className="underlined-link">Submission information <ArrowUpRight size={16}/></Link></div><div className="callout"><p><strong>How to read record labels:</strong> “Published” refers to publication by a named journal or publisher. “Repository deposit” means an item is archived by OBRC. Repository deposit alone is not peer review.</p></div></div></section></main>}
+import { ResearchBrowser } from "@/components/research-browser";
+
+export const metadata: Metadata = {
+  title: "Research Repository",
+  description: "Search OBRC's public catalogue of biomedical and health research records."
+};
+
+export default function ResearchPage() {
+  return <main>
+    <PageHero eyebrow="SCHOLARLY WORK" title="OBRC Research Repository" description="Discover research records across biomedical, health and related life sciences, with clear identifiers and transparent record-status labels." />
+    <section className="content-section"><ResearchBrowser /></section>
+  </main>;
+}
