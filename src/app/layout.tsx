@@ -4,7 +4,7 @@ import { SiteFooter } from "@/components/site-footer";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://obrc.vercel.app"),
+  metadataBase: new URL("https://medicalbank-admin.github.io/OBRC/"),
   title: { default: "OBRC | Open BioMedical Research Circle", template: "%s | OBRC" },
   description: "An open, collaborative home for biomedical and health sciences research, knowledge exchange and responsible scholarship.",
   applicationName: "OBRC",
