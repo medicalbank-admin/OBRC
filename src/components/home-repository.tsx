@@ -2,49 +2,52 @@
 
 import { useMemo, useState } from "react";
 import { researchRecords } from "@/data/research";
-import { RecordTable, type TableRecord } from "@/components/repository-ui";
-
-const records: TableRecord[] = researchRecords.map(record => ({
-  slug: record.slug,
-  title: record.title,
-  authors: record.authors,
-  state: record.state,
-  date: record.dateDeposited ?? "Not recorded",
-  identifier: record.identifier,
-  identifierUrl: record.identifier ? `https://doi.org/${record.identifier}` : undefined
-}));
+import { FilterGroup, PubmedResultList } from "@/components/repository-ui";
 
 export function HomeRepository() {
   const [query, setQuery] = useState("");
   const [submitted, setSubmitted] = useState("");
+  const [states, setStates] = useState<string[]>([]);
+  const [sort, setSort] = useState("Most recent");
   const visible = useMemo(() => {
     const q = submitted.trim().toLowerCase();
-    if (!q) return records;
-    return records.filter(record => [record.title, ...record.authors, record.state, record.identifier ?? ""].join(" ").toLowerCase().includes(q));
-  }, [submitted]);
-  const count = researchRecords.length;
-  const counts = {
-    protocol: researchRecords.filter(r => r.state === "Registration Protocol").length,
-    archive: researchRecords.filter(r => r.state === "Repository Archive").length,
-    publication: researchRecords.filter(r => r.state === "Journal Publication").length
-  };
-
+    const filtered = researchRecords.filter(record => {
+      const matchesQuery = !q || [record.title, ...record.authors, record.state, record.identifier ?? "", ...record.keywords].join(" ").toLowerCase().includes(q);
+      const matchesState = !states.length || states.includes(record.state);
+      return matchesQuery && matchesState;
+    });
+    return [...filtered].sort((a,b) => sort === "First author" ? (a.authors[0] ?? "").localeCompare(b.authors[0] ?? "") : sort === "Most recent" ? b.year - a.year : 0);
+  }, [submitted, states, sort]);
+  const total = researchRecords.length;
+  const stateOptions = ["Registration Protocol", "Repository Archive", "Journal Publication"];
+  const toggleState = (value: string, checked: boolean) => setStates(current => checked ? [...current, value] : current.filter(item => item !== value));
   return <>
-    <div className="home-stats" aria-label="Repository record counts">
-      <div className="home-stat"><strong>{count}</strong><span>Total public records</span></div>
-      <div className="home-stat"><strong>{counts.protocol}</strong><span>Registration Protocol</span></div>
-      <div className="home-stat"><strong>{counts.archive}</strong><span>Repository Archive</span></div>
-      <div className="home-stat"><strong>{counts.publication}</strong><span>Journal Publication</span></div>
+    <div className="filter-rail" aria-label="Record filters">
+      <FilterGroup title="Record state" name="state" options={stateOptions} selected={states} onChange={toggleState} />
+      <FilterGroup title="Date deposited" name="date" options={["Last 12 months", "Last 5 years", "Custom range"]} />
+      <FilterGroup title="Availability" name="availability" options={["Has DOI", "Has files"]} />
     </div>
-    <form className="home-search" role="search" onSubmit={event => { event.preventDefault(); setSubmitted(query); }}>
-      <label className="sr-only" htmlFor="home-record-search">Search repository records</label>
-      <input id="home-record-search" className="input" type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Search by title, author, state or DOI" />
-      <button className="button button-primary" type="submit">Search</button>
-    </form>
-    <div className="home-section">
-      <h2>Recent records</h2>
-      <p className="metadata">Showing {visible.length} of {count} public record{count === 1 ? "" : "s"}. The repository currently contains fewer than five records.</p>
-      {visible.length ? <RecordTable records={visible.slice(0,5)} /> : <p className="empty-state">No records match this search. Try another term or browse the <a href="/OBRC/research/">repository listing</a>.</p>}
-    </div>
+    <section className="results-column" aria-labelledby="recent-records-heading">
+      <p className="platform-statement">OBRC is an independent initiative that catalogues biomedical, health and related life sciences research records. Each record is labelled according to its documented status and linked to its source where available.</p>
+      <h1 id="recent-records-heading">Most recent records</h1>
+      <form className="sr-only" role="search" onSubmit={event => { event.preventDefault(); setSubmitted(query); }}>
+        <label htmlFor="homepage-record-query">Search OBRC records</label>
+        <input id="homepage-record-query" value={query} onChange={event => setQuery(event.target.value)} />
+      </form>
+      <div className="results-toolbar">
+        <div className="results-count">{visible.length} {visible.length === 1 ? "result" : "results"}{submitted ? ` for “${submitted}”` : ""}</div>
+        <div className="toolbar-controls">
+          <label>Sort
+            <select value={sort} onChange={event => setSort(event.target.value)}>
+              <option>Best match</option><option>Most recent</option><option>First author</option>
+            </select>
+          </label>
+          <label>Format
+            <select defaultValue="Summary"><option>Summary</option><option>Abstract</option></select>
+          </label>
+        </div>
+      </div>
+      <PubmedResultList records={visible.slice(0,10)} />
+    </section>
   </>;
 }
