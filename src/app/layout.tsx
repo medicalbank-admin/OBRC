@@ -8,11 +8,17 @@ export const metadata: Metadata = {
   title: { default: "OBRC | Open BioMedical Research Circle", template: "%s | OBRC" },
   description: "An open, collaborative home for biomedical and health sciences research, knowledge exchange and responsible scholarship.",
   applicationName: "OBRC",
+  icons: {
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }, { url: "/IMG_7220.jpeg", type: "image/jpeg" }],
+    shortcut: "/IMG_7220.jpeg",
+    apple: "/IMG_7220.jpeg"
+  },
   openGraph: {
     title: "Open BioMedical Research Circle",
     description: "Advancing biomedical research through collaboration and knowledge.",
     type: "website",
-    siteName: "OBRC"
+    siteName: "OBRC",
+    images: ["/IMG_7220.jpeg"]
   }
 };
 
