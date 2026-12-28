@@ -31,7 +31,7 @@ export default function HomePage() {
             <div className="field-grid"/>
             <div className="field-ring ring-a"/><div className="field-ring ring-b"/><div className="field-ring ring-c"/>
             <div className="field-node node-a"><Dna size={22}/></div><div className="field-node node-b"><Microscope size={21}/></div><div className="field-node node-c"><Activity size={21}/></div>
-            <div className="field-core"><span>OBRC</span><small>OPEN SCIENCE</small></div>
+            <div className="field-core"><img src="/OBRC/IMG_7220.jpeg" alt="" className="field-core-logo" /></div>
             <div className="field-connector connector-a"/><div className="field-connector connector-b"/>
             <span className="field-coordinate coord-a">BIOMEDICAL<br/>KNOWLEDGE</span><span className="field-coordinate coord-b">SHARED<br/>DISCOVERY</span>
           </div>
