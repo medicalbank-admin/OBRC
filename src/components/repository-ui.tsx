@@ -1,35 +1,45 @@
 import Link from "next/link";
+import type { ResearchRecord } from "@/data/research";
 
-export type RecordState = "Registration Protocol" | "Repository Archive" | "Journal Publication";
+export type RecordState = ResearchRecord["state"];
 
 export function StateBadge({ state }: { state: RecordState }) {
   const variant = state === "Repository Archive" ? "archive" : state === "Journal Publication" ? "publication" : "protocol";
   return <span className={`state-badge state-badge--${variant}`}>{state}</span>;
 }
 
-export type TableRecord = {
-  slug: string;
-  title: string;
-  authors: string[];
-  state: RecordState;
-  date: string;
-  identifier?: string;
-  identifierUrl?: string;
-};
+export function PubmedResult({ record }: { record: ResearchRecord }) {
+  const doiUrl = record.identifier ? (record.identifier.startsWith("http") ? record.identifier : `https://doi.org/${record.identifier}`) : null;
+  return <li className="result-item">
+    <input className="result-checkbox" type="checkbox" aria-label={`Select ${record.title}`} />
+    <div>
+      <Link className="result-title" href={`/research/${record.slug}`}>{record.title}</Link>
+      <p className="result-authors">{record.authors.length ? record.authors.join(", ") : "Authors not listed in this catalogue entry."}</p>
+      <p className="result-citation">Open BioMedical Research Circle; {record.state}; date deposited: {record.dateDeposited ?? "not recorded"}; version: not recorded.</p>
+      <div className="result-identifiers">
+        <StateBadge state={record.state} />
+        <span>DOI: {doiUrl ? <a href={doiUrl} target="_blank" rel="noreferrer">{doiUrl}</a> : "not assigned"}</span>
+        <span>OBRC ID: not assigned</span>
+      </div>
+      {record.state === "Repository Archive" && <p className="archive-caveat">This record is not a journal publication and has not been peer reviewed.</p>}
+    </div>
+  </li>;
+}
 
-export function RecordTable({ records }: { records: TableRecord[] }) {
-  return <div className="record-table-wrap">
-    <table className="record-table">
-      <thead><tr>
-        <th scope="col">Title</th><th scope="col">Author(s)</th><th scope="col">State</th><th scope="col">Date</th><th scope="col">Identifier</th>
-      </tr></thead>
-      <tbody>{records.map(record => <tr key={record.slug}>
-        <td className="record-title"><Link href={`/research/${record.slug}`}>{record.title}</Link></td>
-        <td>{record.authors.length ? record.authors.join("; ") : "Not listed"}</td>
-        <td><StateBadge state={record.state} /></td>
-        <td>{record.date}</td>
-        <td>{record.identifier && record.identifierUrl ? <a href={record.identifierUrl} target="_blank" rel="noreferrer">{record.identifier}</a> : "Not assigned"}</td>
-      </tr>)}</tbody>
-    </table>
-  </div>;
+export function PubmedResultList({ records }: { records: ResearchRecord[] }) {
+  if (!records.length) return <p className="result-empty">No records match the current search or filters.</p>;
+  return <ol className="result-list">{records.map(record => <PubmedResult key={record.slug} record={record} />)}</ol>;
+}
+
+type FilterGroupProps = { title: string; options: string[]; name: string; onChange?: (value: string, checked: boolean) => void; selected?: string[] };
+export function FilterGroup({ title, options, name, onChange, selected = [] }: FilterGroupProps) {
+  return <section className="filter-group">
+    <h2>{title}</h2>
+    <div className="filter-options">
+      {options.map((option, index) => <label className="filter-option" key={option}>
+        <input type="checkbox" name={name} value={option} checked={selected.includes(option)} onChange={event => onChange?.(option, event.target.checked)} />
+        <span>{option}</span>
+      </label>)}
+    </div>
+  </section>;
 }
