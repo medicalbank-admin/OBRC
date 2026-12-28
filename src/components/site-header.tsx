@@ -16,12 +16,11 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <div className="announcement-bar"><div className="container announcement-inner"><span className="announcement-mark">OBRC /</span><span>Open research. Shared knowledge. Responsible science.</span><Link href="/submit">Explore research submission <ArrowUpRight size={13}/></Link></div></div>
+      <div className="announcement-bar"><div className="container announcement-inner"><span>Open research. Shared knowledge. Responsible science.</span><Link href="/submit">Explore research submission <ArrowUpRight size={13}/></Link></div></div>
       <header className="site-header">
         <div className="header-inner container">
-          <Link href="/" className="brand" aria-label="OBRC home" onClick={() => setOpen(false)}>
-            <span className="brand-mark"><span>O</span><i /></span>
-            <span className="brand-copy"><strong>OBRC</strong><small>OPEN BIOMEDICAL RESEARCH CIRCLE</small></span>
+          <Link href="/" className="brand brand-logo-only" aria-label="Home" onClick={() => setOpen(false)}>
+            <img src="/OBRC/IMG_7220.jpeg" alt="Official emblem" className="brand-logo-image" />
           </Link>
           <button className="mobile-menu" onClick={() => setOpen(!open)} aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open}>
             {open ? <X size={21} /> : <Menu size={21} />}
