@@ -33,7 +33,6 @@ jobs:
       - name: Add GitHub Pages fallback
         run: |
           touch out/.nojekyll
-          cp out/404.html out/404.html 2>/dev/null || true
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
