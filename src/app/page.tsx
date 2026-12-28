@@ -47,7 +47,7 @@ export default function HomePage() {
     <section className="home-section" aria-labelledby="principles-title">
       <h2 id="principles-title">Principles</h2>
       <div className="principles-copy">
-        <p>OBRC distinguishes registration, repository archiving and journal publication. A record's label describes its documented status and must not be interpreted as an endorsement, external accreditation, ethics approval or peer-review decision.</p>
+        <p>OBRC distinguishes registration, repository archiving and journal publication. A record&apos;s label describes its documented status and must not be interpreted as an endorsement, external accreditation, ethics approval or peer-review decision.</p>
         <p>Descriptions should be factual, authorship and identifiers should be attributable, and limitations should be visible. Where a service is not available, its status is stated rather than simulated.</p>
         <Link href="/about">Read the principles and governance information</Link>
       </div>
