@@ -72,7 +72,7 @@ export function HomeRepository() {
           </label>
         </div>
       </div>
-      <PubmedResultList records={visible.slice(0,10)} />
+      <PubmedResultList records={visible.slice(0,10)} format={format as "Summary" | "Abstract"} />
     </section>
   </>;
 }
