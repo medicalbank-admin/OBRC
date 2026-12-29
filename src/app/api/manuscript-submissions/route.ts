@@ -87,7 +87,7 @@ export async function POST(request: Request) {
       declarations_confirmed: true,
       originality_confirmed: true,
       file_path: storagePath,
-      file_name: file.name.replace(/[\\/\\0-\\x1f]/g, "").slice(0, 180),
+      file_name: (file.name.split(/[\\/]/).pop() || "manuscript").replace(/[\u0000-\u001f]/g, "").slice(0, 180),
       status: "received"
     });
 
