@@ -7,7 +7,8 @@ import { Menu, X } from "lucide-react";
 const links = [
   { href: "/", label: "Search" },
   { href: "/research", label: "Records" },
-  { href: "/submit", label: "Register a Protocol" },
+  { href: "/submit-manuscript", label: "Submit a Manuscript" },
+  { href: "/submit", label: "Protocol Registration" },
   { href: "/about", label: "About" }
 ];
 
