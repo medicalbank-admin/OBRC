@@ -1,30 +1,34 @@
+export type RecordState = "Registered Protocol" | "Manuscript" | "Journal Publication";
+
 export type ResearchRecord = {
   slug: string;
   title: string;
   summary: string;
   type: string;
-  state: "Registration Protocol" | "Repository Archive" | "Journal Publication";
+  state: RecordState;
   year: number;
   dateDeposited?: string;
+  datePublished?: string;
+  dateModified?: string;
+  version?: string;
   keywords: string[];
-  identifier?: string;
-  identifierLabel?: string;
+  doi?: string;
+  obrcId?: string;
+  licence?: string;
   authors: string[];
+  affiliations?: string[];
+  files?: { name: string; size: string; type: string }[];
+  journalName?: string;
+  editor?: string;
+  reviewDates?: string;
 };
 
-export const researchRecords: ResearchRecord[] = [
-  {
-    slug: "research-engagement-undergraduate-medical-students-pakistan",
-    title: "Research Engagement Among Undergraduate Medical Students in Pakistan",
-    summary: "A scoping review examining research engagement among undergraduate medical students in Pakistan. This record identifies the publicly registered review protocol and links to its registration; it is not a journal publication or an OBRC peer-review decision.",
-    type: "Scoping review",
-    state: "Registration Protocol",
-    year: 2026,
-    keywords: ["medical education", "research engagement", "Pakistan", "undergraduate medical students", "scoping review"],
-    identifier: "10.17605/OSF.IO/78XHP",
-    identifierLabel: "OSF registration",
-    authors: []
-  }
+export const researchRecords: ResearchRecord[] = [];
+
+export const recordStates: RecordState[] = [
+  "Registered Protocol",
+  "Manuscript",
+  "Journal Publication"
 ];
 
 export const researchTypes = [
@@ -33,7 +37,6 @@ export const researchTypes = [
   "Review article",
   "Scoping review",
   "Systematic review",
-  "Study protocol",
   "Case report",
   "Dataset"
 ];
