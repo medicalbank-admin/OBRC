@@ -19,6 +19,8 @@ function validEmail(value: string) {
 }
 
 export async function POST(request: Request) {
+  let supabase: ReturnType<typeof createClient> | null = null;
+  let uploadedPath: string | null = null;
   try {
     const form = await request.formData();
 
@@ -56,22 +58,25 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "The uploaded file content does not match a supported PDF or DOCX document." }, { status: 400 });
     }
 
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-    if (!supabaseUrl || !anonKey) {
+    // Server-only credentials. Never expose the service-role key to the browser.
+    const supabaseUrl = process.env.SUPABASE_URL;
+    const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    if (!supabaseUrl || !serviceRoleKey) {
       return NextResponse.json({ error: "The submission service is not configured yet. Please try again later." }, { status: 503 });
     }
 
-    const supabase = createClient(supabaseUrl, anonKey, {
+    supabase = createClient(supabaseUrl, serviceRoleKey, {
       auth: { persistSession: false, autoRefreshToken: false }
     });
     const reference = `OBRC-MAN-${new Date().getUTCFullYear()}-${crypto.randomUUID().slice(0,8).toUpperCase()}`;
-    const storagePath = `incoming/${crypto.randomUUID()}.${extension}`;
-    const upload = await supabase.storage.from("obrc-manuscripts").upload(storagePath, bytes, {
+    uploadedPath = `incoming/${crypto.randomUUID()}.${extension}`;
+    const upload = await supabase.storage.from("obrc-manuscripts").upload(uploadedPath, bytes, {
       contentType: file.type,
       upsert: false
     });
     if (upload.error) {
+      uploadedPath = null;
+      console.error("OBRC manuscript storage failed:", upload.error.message);
       return NextResponse.json({ error: "The manuscript file could not be stored. Please try again." }, { status: 502 });
     }
 
@@ -86,18 +91,24 @@ export async function POST(request: Request) {
       coauthors,
       declarations_confirmed: true,
       originality_confirmed: true,
-      file_path: storagePath,
+      file_path: uploadedPath,
       file_name: (file.name.split(/[\\/]/).pop() || "manuscript").replace(/[\u0000-\u001f]/g, "").slice(0, 180),
       status: "received"
     });
 
     if (insertError) {
       console.error("OBRC submission insert failed:", insertError.message);
-      return NextResponse.json({ error: "The submission could not be registered. Please contact OBRC support and do not repeatedly upload the same file." }, { status: 502 });
+      await supabase.storage.from("obrc-manuscripts").remove([uploadedPath]);
+      uploadedPath = null;
+      return NextResponse.json({ error: "The submission could not be registered. Please try again or contact OBRC support." }, { status: 502 });
     }
 
+    uploadedPath = null;
     return NextResponse.json({ ok: true, reference }, { status: 201 });
   } catch (error) {
+    if (supabase && uploadedPath) {
+      await supabase.storage.from("obrc-manuscripts").remove([uploadedPath]).catch(() => undefined);
+    }
     console.error("OBRC manuscript submission error:", error);
     return NextResponse.json({ error: "An unexpected error occurred. Please try again." }, { status: 500 });
   }
