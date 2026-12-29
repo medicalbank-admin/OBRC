@@ -23,7 +23,7 @@ export function PubmedResult({ record }: { record: ResearchRecord }) {
   return <li className="result-item">
     <input className="result-checkbox" type="checkbox" aria-label={`Select ${record.title}`} />
     <div>
-      <Link className="result-title" href={`/research/${record.slug}`}>{record.title}</Link>
+      <Link className="result-title" href={`/record?slug=${encodeURIComponent(record.slug)}`}>{record.title}</Link>
       <p className="result-authors">{record.authors.length ? record.authors.join(", ") : "Authors not listed."}</p>
       <p className="result-citation">Open BioMedical Research Circle; {record.state}; {recordDate}; version {record.version ?? "not recorded"}.</p>
       <div className="result-identifiers">
