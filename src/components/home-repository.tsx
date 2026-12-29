@@ -17,7 +17,7 @@ export function HomeRepository() {
       const matchesState = !states.length || states.includes(record.state);
       const date = record.dateDeposited ?? record.datePublished;
       const matchesDate = !dates.length || dates.includes("Custom range") || (date && (dates.includes("Last 12 months") ? date >= "2025-12-29" : date >= "2021-12-29"));
-      const matchesAvailability = !availability.length || availability.every(item => item === "Has DOI" ? Boolean(record.doi) : item === "Has files" ? Boolean(record.files?.length) : item === "Has peer review report" ? record.state === "Journal Publication" : true);
+      const matchesAvailability = !availability.length || availability.every(item => item === "Has DOI" ? Boolean(record.doi) : item === "Has files" ? Boolean(record.files?.length) : item === "Has peer review report" ? Boolean(record.peerReviewReport) : true);
       return matchesState && matchesDate && matchesAvailability;
     });
     return [...filtered].sort((a,b) => sort === "First author" ? (a.authors[0] ?? "").localeCompare(b.authors[0] ?? "") : sort === "Most recent" ? (b.dateDeposited ?? b.datePublished ?? "").localeCompare(a.dateDeposited ?? a.datePublished ?? "") : 0);
