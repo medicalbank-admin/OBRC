@@ -17,7 +17,7 @@ export function RecordCaveat({ state }: { state: RecordState }) {
   return <p className="record-caveat">{text}</p>;
 }
 
-export function PubmedResult({ record }: { record: ResearchRecord }) {
+export function PubmedResult({ record, format = "Summary" }: { record: ResearchRecord; format?: "Summary" | "Abstract" }) {
   const doiUrl = record.doi ? (record.doi.startsWith("http") ? record.doi : `https://doi.org/${record.doi}`) : null;
   const recordDate = record.dateDeposited ?? record.datePublished ?? "date not recorded";
   return <li className="result-item">
@@ -31,14 +31,15 @@ export function PubmedResult({ record }: { record: ResearchRecord }) {
         <span>DOI: {doiUrl ? <a href={doiUrl} target="_blank" rel="noreferrer">{doiUrl}</a> : "not assigned"}</span>
         <span>OBRC ID: {record.obrcId ?? "not assigned"}</span>
       </div>
+      {format === "Abstract" && <p className="result-abstract">{record.summary}</p>}
       <RecordCaveat state={record.state} />
     </div>
   </li>;
 }
 
-export function PubmedResultList({ records }: { records: ResearchRecord[] }) {
+export function PubmedResultList({ records, format = "Summary" }: { records: ResearchRecord[]; format?: "Summary" | "Abstract" }) {
   if (!records.length) return <p className="result-empty">No public records are currently listed in this catalogue.</p>;
-  return <ol className="result-list">{records.map(record => <PubmedResult key={record.slug} record={record} />)}</ol>;
+  return <ol className="result-list">{records.map(record => <PubmedResult key={record.slug} record={record} format={format} />)}</ol>;
 }
 
 type FilterGroupProps = { title: string; options: string[]; name: string; onChange?: (value: string, checked: boolean) => void; selected?: string[] };
