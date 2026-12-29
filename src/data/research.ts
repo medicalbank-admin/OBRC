@@ -13,11 +13,12 @@ export type ResearchRecord = {
   version?: string;
   keywords: string[];
   doi?: string;
-  obrcId?: string;
+  obrcId: string;
   licence?: string;
   authors: string[];
   affiliations?: string[];
   files?: { name: string; size: string; type: string }[];
+  peerReviewReport?: string;
   journalName?: string;
   editor?: string;
   reviewDates?: string;
