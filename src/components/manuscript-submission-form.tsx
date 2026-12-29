@@ -12,15 +12,16 @@ export function ManuscriptSubmissionForm() {
     setBusy(true);
     setError("");
     setReference("");
+    const formElement = event.currentTarget;
     try {
       const response = await fetch("/api/manuscript-submissions", {
         method: "POST",
-        body: new FormData(event.currentTarget)
+        body: new FormData(formElement)
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Submission failed.");
       setReference(result.reference || "Your submission was received.");
-      event.currentTarget.reset();
+      formElement.reset();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unable to submit at this time.");
     } finally {
