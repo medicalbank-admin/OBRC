@@ -29,7 +29,7 @@ export function SiteHeader() {
       </div>
     </header>
     <div className="search-strip">
-      <form className="container search-strip-inner" role="search" action="/research" method="get">
+      <form className="container search-strip-inner" role="search" action="/OBRC/research" method="get">
         <label htmlFor="site-record-search">Search OBRC records</label>
         <input id="site-record-search" name="q" type="search" placeholder="Title, author, keyword or DOI" />
         <button className="button" type="submit">Search</button>
