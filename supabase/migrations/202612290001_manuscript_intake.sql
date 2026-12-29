@@ -35,6 +35,7 @@ create policy "Public may submit manuscripts"
     declarations_confirmed = true
     and originality_confirmed = true
     and status = 'received'
+    and file_path like 'incoming/%'
   );
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
