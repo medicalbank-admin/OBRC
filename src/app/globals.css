@@ -12,8 +12,8 @@
   --focus: #FFBF47;
   --protocol-bg: #EEF3F8;
   --protocol-border: #9AAFC3;
-  --archive-bg: #F1F2F3;
-  --archive-border: #B9BEC4;
+  --manuscript-bg: #F1F2F3;
+  --manuscript-border: #B9BEC4;
   --publication-bg: #EFF5F0;
   --publication-border: #A9BDAE;
   --error: #8B1E1E;
@@ -81,7 +81,7 @@ textarea { min-height: 110px; }
 .state-badge--archive { border-color: var(--archive-border); background: var(--archive-bg); color: #3F454B; }
 .state-badge--publication { border-color: var(--publication-border); background: var(--publication-bg); color: var(--publication-text); }
 .site-layout { display: grid; grid-template-columns: var(--filter-width) minmax(0,1fr); max-width: var(--container); margin: 0 auto; padding: 20px 24px 36px; }
-.filter-rail { padding: 0 18px 0 0; border-right: 1px solid var(--rule); background: var(--white); }
+.filter-rail { padding: 0 18px 0 12px; border-right: 1px solid var(--rule); background: var(--surface); }
 .filter-group { padding: 0 0 15px; margin-bottom: 15px; border-bottom: 1px solid var(--rule); }
 .filter-group h2 { margin: 0 0 9px; padding-bottom: 7px; border-bottom: 1px solid var(--rule); font-size: 12px; line-height: 1.3; letter-spacing: .04em; text-transform: uppercase; }
 .filter-option { display: flex; align-items: flex-start; gap: 7px; margin: 7px 0; font-size: 13px; line-height: 1.35; }
