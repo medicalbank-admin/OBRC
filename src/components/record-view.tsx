@@ -25,11 +25,11 @@ function recordCitation(record: ResearchRecord) {
     : isoDate(record.dateDeposited);
   const authors = record.authors.length ? record.authors.join(", ") : "Authors not listed";
   const source = sourceLabel(record);
-  const journalDetails = record.state === "Journal Publication"
-    ? [record.year, record.journalVolume ? record.journalVolume : "", record.journalIssue ? `(${record.journalIssue})` : "", record.pageRange ? `:${record.pageRange}` : ""].filter(Boolean).join("")
-    : "";
   const datePart = date === "Not recorded" ? String(record.year) : date;
-  const doiPart = record.doi ? ` doi: ${record.doi.replace(/^https?:\\/\\/(dx\\.)?doi\\.org\\//, "")}.` : "";
+  const journalDetails = record.state === "Journal Publication"
+    ? `${datePart}${record.journalVolume || record.journalIssue || record.pageRange ? `; ${record.journalVolume || ""}${record.journalIssue ? `(${record.journalIssue})` : ""}${record.pageRange ? `:${record.pageRange}` : ""}` : ""}`
+    : "";
+  const doiPart = record.doi ? ` doi: ${record.doi.replace(/^https?:\/\/(dx\.)?doi\.org\//, "")}.` : "";
   const idPart = record.state === "Registered Protocol" ? ` OBRC ID: ${record.obrcId}.` : "";
   return `${authors}. ${record.title}. ${source}. ${journalDetails || datePart}.${doiPart}${idPart}`;
 }
@@ -115,12 +115,14 @@ export function RecordView() {
 
       <p className="record-citation-line">
         <span className="record-citation-chevron" aria-hidden="true">&gt;</span>
-        <Link href={sourceUrl || "/research"}>{source}</Link>
+        {sourceUrl
+          ? <a href={sourceUrl} target="_blank" rel="noopener noreferrer">{source}</a>
+          : <Link href="/research">{source}</Link>}
         <span>
           {isPublication
             ? `. ${displayDate !== "Not recorded" ? displayDate : record.year}${journalCitation ? `; ${journalCitation}` : ""}`
             : `. ${displayDate !== "Not recorded" ? displayDate : record.year}`}
-          {record.doi ? <>. doi: {record.doi.replace(/^https?:\\/\\/(dx\\.)?doi\\.org\\//, "")}.</> : null}
+          {record.doi ? <>. doi: {record.doi.replace(/^https?:\/\/(dx\.)?doi\.org\//, "")}.</> : null}
           {record.state === "Registered Protocol" ? <> OBRC ID: {record.obrcId}.</> : null}
         </span>
       </p>
