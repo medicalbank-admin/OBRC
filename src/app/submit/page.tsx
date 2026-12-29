@@ -62,13 +62,16 @@ export default function RegisterProtocolPage() {
         <section className="content-section" aria-labelledby="publication-policy">
           <h2 id="publication-policy">Manuscripts and journal publications</h2>
           <p>
-            Manuscripts and journal publications are published by OBRC
-            administrators. Public submission is not available.
+            Manuscript submissions are accepted through the separate OBRC
+            manuscript submission service. Every submission remains pending
+            editorial assessment until the editorial team records a decision.
           </p>
           <p>
-            A manuscript published by OBRC is not a peer-reviewed journal
+            Submission does not constitute acceptance or publication. A
+            manuscript published by OBRC is not a peer-reviewed journal
             publication. A Journal Publication is displayed only after
             completion of OBRC journal peer review and editorial acceptance.
+            <Link href="/submit-manuscript">Submit a manuscript</Link>.
           </p>
           <p>
             <Link href="/research">Browse the OBRC records catalogue</Link>
