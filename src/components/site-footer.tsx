@@ -11,7 +11,7 @@ export function SiteFooter() {
       <nav className="footer-column" aria-label="Repository links">
         <h2>Repository</h2>
         <Link href="/research">Browse records</Link>
-        <Link href="/submit">Submission information</Link>
+        <Link href="/submit">Register a Protocol</Link>
       </nav>
       <nav className="footer-column" aria-label="Organisation links">
         <h2>Organisation</h2>
