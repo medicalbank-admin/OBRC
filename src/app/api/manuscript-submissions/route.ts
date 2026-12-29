@@ -49,6 +49,12 @@ export async function POST(request: Request) {
     if (!extension || file.size < 1 || file.size > MAX_FILE_SIZE) {
       return NextResponse.json({ error: "Upload a PDF or DOCX manuscript no larger than 20 MB." }, { status: 400 });
     }
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    const isPdf = extension === "pdf" && bytes[0] === 0x25 && bytes[1] === 0x50 && bytes[2] === 0x44 && bytes[3] === 0x46;
+    const isDocx = extension === "docx" && bytes[0] === 0x50 && bytes[1] === 0x4b && bytes[2] === 0x03 && bytes[3] === 0x04;
+    if (!isPdf && !isDocx) {
+      return NextResponse.json({ error: "The uploaded file content does not match a supported PDF or DOCX document." }, { status: 400 });
+    }
 
     const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
     const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -61,8 +67,6 @@ export async function POST(request: Request) {
     });
     const reference = `OBRC-MAN-${new Date().getUTCFullYear()}-${crypto.randomUUID().slice(0,8).toUpperCase()}`;
     const storagePath = `incoming/${crypto.randomUUID()}.${extension}`;
-    const bytes = new Uint8Array(await file.arrayBuffer());
-
     const upload = await supabase.storage.from("obrc-manuscripts").upload(storagePath, bytes, {
       contentType: file.type,
       upsert: false
