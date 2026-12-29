@@ -1,6 +1,25 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, FileText } from "lucide-react";
-import { PageHero } from "@/components/page-hero";
-export const metadata: Metadata = { title: "Submit Research" };
-export default function SubmitPage(){return <main><PageHero eyebrow="CONTRIBUTE SCHOLARLY WORK" title="Share research with the OBRC repository." description="OBRC welcomes eligible submissions from both members and external researchers across biomedical, health and related life sciences."/><section className="content-section"><div className="container content-narrow"><h2>What can be submitted?</h2><p>Original research, review articles, scoping and systematic reviews, protocols, case reports, brief reports, conference abstracts, datasets, theses, preprints, corrections and educational resources.</p><div className="callout"><p><strong>Before submitting:</strong> ensure all authors have approved the submission, permissions allow repository sharing, participant privacy is protected, and ethics and funding declarations are accurate. Do not upload identifiable patient data.</p></div><h2>How submissions will be handled</h2><p>Submissions will undergo administrative screening for completeness, scope, authorship, file integrity and sharing permissions. Editorial screening does not mean independent peer review. Each public record will clearly state its publication and review status.</p><div className="empty-state"><div className="empty-icon"><FileText size={25}/></div><h3>Online submissions are being developed</h3><p>The secure submission portal will open after account, file-storage and editorial workflows have been tested.</p><Link href="/contact" className="underlined-link">Contact OBRC about a submission <ArrowRight size={16}/></Link></div></div></section></main>}
+
+export const metadata: Metadata = {
+  title: "Register a Protocol",
+  description: "Information about registering a research protocol with OBRC."
+};
+
+export default function RegisterProtocolPage() {
+  return <main className="page-main">
+    <h1>Register a Protocol</h1>
+    <p className="page-lead">Protocol registration is the public registration route at OBRC. A registered protocol receives an OBRC unique ID. Registration records document the protocol and do not represent peer review or journal publication.</p>
+    <section className="content-section">
+      <h2>Protocol registration is not yet open</h2>
+      <p>The online protocol registration form is in development. Do not send protocol files or personal information through this page.</p>
+      <p>When registration opens, the form will request the protocol title, authors, affiliations, abstract or summary, protocol document, licence selection and declarations covering funding, conflicts of interest and ethics approval.</p>
+      <p>For enquiries, use the <Link href="/contact">OBRC contact page</Link>. Contact email: not yet published.</p>
+    </section>
+    <section className="content-section">
+      <h2>Publication permissions</h2>
+      <p>Manuscripts and journal publications are published by OBRC administrators. Public submission is not available.</p>
+      <p>Manuscript publication and journal peer review are separate from protocol registration.</p>
+    </section>
+  </main>;
+}
