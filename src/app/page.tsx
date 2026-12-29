@@ -21,7 +21,7 @@ export default function HomePage() {
       <section aria-labelledby="participate-heading">
         <h2 id="participate-heading">How to participate</h2>
         <ol>
-          <li><Link href="/submit">Register a protocol and receive an OBRC unique ID.</Link> Protocol registration is open to users when the portal is available.</li>
+          <li><Link href="/submit">Register a protocol and receive an OBRC unique ID.</Link> Protocol registration is intended for users; the registration portal is not yet open.</li>
           <li>Read manuscripts and journal publications published by OBRC administrators.</li>
           <li><Link href="/contact">Contact OBRC</Link> for publication and other enquiries.</li>
         </ol>
