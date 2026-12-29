@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { recordStates, researchRecords, researchTypes } from "@/data/research";
 import { PubmedResultList } from "@/components/repository-ui";
@@ -9,6 +9,7 @@ export function ResearchBrowser() {
   const [query, setQuery] = useState("");
   const [type, setType] = useState("All types");
   const [state, setState] = useState("All states");
+  useEffect(() => { const initialQuery = new URLSearchParams(window.location.search).get("q"); if (initialQuery) setQuery(initialQuery); }, []);
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
     return researchRecords.filter(record => {
