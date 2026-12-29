@@ -1,4 +1,5 @@
--- OBRC manuscript intake: private manuscripts, insert-only public intake.
+-- OBRC manuscript intake, added safely to the existing shared Supabase project.
+-- This migration creates only OBRC-prefixed storage resources and one OBRC-specific table.
 create extension if not exists pgcrypto;
 
 create table if not exists public.manuscript_submissions (
@@ -26,18 +27,10 @@ create index if not exists manuscript_submissions_email_idx
 
 alter table public.manuscript_submissions enable row level security;
 revoke all on public.manuscript_submissions from anon, authenticated;
-grant insert on public.manuscript_submissions to anon, authenticated;
+grant select, insert, update, delete on public.manuscript_submissions to service_role;
 
-drop policy if exists "Public may submit manuscripts" on public.manuscript_submissions;
-create policy "Public may submit manuscripts"
-  on public.manuscript_submissions for insert to anon, authenticated
-  with check (
-    declarations_confirmed = true
-    and originality_confirmed = true
-    and status = 'received'
-    and file_path like 'incoming/%'
-  );
-
+-- Private bucket; the server route uploads with the server-only service-role key.
+-- No public storage policies are created.
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values (
   'obrc-manuscripts',
@@ -51,12 +44,4 @@ on conflict (id) do update set
   file_size_limit = 20971520,
   allowed_mime_types = excluded.allowed_mime_types;
 
-drop policy if exists "Public may upload manuscript files" on storage.objects;
-create policy "Public may upload manuscript files"
-  on storage.objects for insert to anon, authenticated
-  with check (
-    bucket_id = 'obrc-manuscripts'
-    and name like 'incoming/%'
-  );
-
--- No public SELECT, UPDATE or DELETE policy is created for submissions or files.
+-- Intentionally no anon/authenticated SELECT, INSERT, UPDATE or DELETE policy.
