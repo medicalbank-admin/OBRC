@@ -6,8 +6,8 @@ import { Menu, X } from "lucide-react";
 
 const links = [
   { href: "/", label: "Search" },
-  { href: "/research", label: "Repository" },
-  { href: "/submit", label: "Submit" },
+  { href: "/research", label: "Records" },
+  { href: "/submit", label: "Register a Protocol" },
   { href: "/about", label: "About" }
 ];
 
@@ -32,7 +32,7 @@ export function SiteHeader() {
       <form className="container search-strip-inner" role="search" action="/research" method="get">
         <label htmlFor="site-record-search">Search OBRC records</label>
         <input id="site-record-search" name="q" type="search" placeholder="Title, author, keyword or DOI" />
-        <button className="button button-primary" type="submit">Search</button>
+        <button className="button" type="submit">Search</button>
       </form>
     </div>
   </>;
