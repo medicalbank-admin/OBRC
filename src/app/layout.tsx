@@ -6,16 +6,16 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://medicalbank-admin.github.io/OBRC/"),
   title: { default: "OBRC | Open BioMedical Research Circle", template: "%s | OBRC" },
-  description: "An open, collaborative home for biomedical and health sciences research, knowledge exchange and responsible scholarship.",
+  description: "OBRC registers research protocols and publishes manuscripts and journal articles in biomedical, health and related life sciences.",
   applicationName: "OBRC",
   icons: {
-    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }, { url: "/IMG_7220.jpeg", type: "image/jpeg" }],
-    shortcut: "/IMG_7220.jpeg",
-    apple: "/IMG_7220.jpeg"
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }, { url: "/OBRC/IMG_7220.jpeg", type: "image/jpeg" }],
+    shortcut: "/OBRC/IMG_7220.jpeg",
+    apple: "/OBRC/IMG_7220.jpeg"
   },
   openGraph: {
     title: "Open BioMedical Research Circle",
-    description: "Advancing biomedical research through collaboration and knowledge.",
+    description: "OBRC registers research protocols and publishes manuscripts and journal articles in biomedical, health and related life sciences.",
     type: "website",
     siteName: "OBRC",
     images: ["/IMG_7220.jpeg"]
