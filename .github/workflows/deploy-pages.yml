@@ -27,7 +27,12 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Prepare static preview (server routes are excluded)
+        run: |
+          rm -rf src/app/api
       - name: Build static website
+        env:
+          GITHUB_PAGES: true
         run: npm run build
 
       - name: Add GitHub Pages fallback
