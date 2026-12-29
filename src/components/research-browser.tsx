@@ -2,42 +2,45 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Search, SlidersHorizontal } from "lucide-react";
-import { researchRecords, researchTypes } from "@/data/research";
-import { StateBadge } from "@/components/repository-ui";
+import { recordStates, researchRecords, researchTypes } from "@/data/research";
+import { StateBadge, PubmedResultList } from "@/components/repository-ui";
 
 export function ResearchBrowser() {
   const [query, setQuery] = useState("");
   const [type, setType] = useState("All types");
   const [state, setState] = useState("All states");
-
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
     return researchRecords.filter(record => {
-      const matchesQuery = !q || [record.title, record.summary, ...record.keywords, ...record.authors, record.identifier ?? ""].join(" ").toLowerCase().includes(q);
+      const matchesQuery = !q || [record.title, record.summary, ...record.keywords, ...record.authors, record.doi ?? "", record.obrcId ?? ""].join(" ").toLowerCase().includes(q);
       const matchesType = type === "All types" || record.type.toLowerCase() === type.toLowerCase();
       const matchesState = state === "All states" || record.state === state;
       return matchesQuery && matchesType && matchesState;
     });
   }, [query, type, state]);
 
-  return <div className="container">
-    <div className="repository-toolbar">
-      <div><p className="eyebrow">Repository catalogue</p><h2 className="content-title">Research records</h2></div>
-      <span className="repository-status">{researchRecords.length} public record{researchRecords.length === 1 ? "" : "s"}</span>
-    </div>
-    <div className="repository-filters">
-      <label className="repository-search"><Search size={17} strokeWidth={1.5} aria-hidden="true" /><span className="sr-only">Search research records</span><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search title, keyword, author or DOI" /></label>
-      <label className="repository-select"><SlidersHorizontal size={16} strokeWidth={1.5} aria-hidden="true" /><span className="sr-only">Filter by research type</span><select value={type} onChange={e => setType(e.target.value)}>{researchTypes.map(item => <option key={item}>{item}</option>)}</select></label>
-      <label className="repository-select"><span className="sr-only">Filter by record state</span><select value={state} onChange={e => setState(e.target.value)}><option>All states</option><option>Registration Protocol</option><option>Repository Archive</option><option>Journal Publication</option></select></label>
-    </div>
-    <p className="results-count">Showing {results.length} of {researchRecords.length} records</p>
-    {results.length ? <div className="research-results">{results.map(record => <article className="research-record" key={record.slug}>
-      <div className="record-meta"><span>{record.type}</span><span>{record.year}</span></div>
-      <h3><Link href={`/research/${record.slug}`}>{record.title}</Link></h3>
-      <p>{record.summary}</p>
-      <div className="record-bottom"><StateBadge state={record.state} /><Link className="underlined-link" href={`/research/${record.slug}`}>View record <ArrowUpRight size={15} strokeWidth={1.5}/></Link></div>
-    </article>)}</div> : <div className="empty-state"><h3>No matching records</h3><p>No records match these terms and filters. Adjust the search or return to the full repository listing.</p><button className="text-button" type="button" onClick={() => {setQuery("");setType("All types");setState("All states");}}>Clear filters</button></div>}
-    <div className="callout"><p><strong>Record states:</strong> Registration Protocol, Repository Archive and Journal Publication are distinct. An archive record does not represent a journal publication or a peer-review decision.</p></div>
+  return <div className="site-layout">
+    <aside className="filter-rail" aria-label="Record filters">
+      <section className="filter-group">
+        <h2>Record state</h2>
+        {recordStates.map(item => <label className="filter-option" key={item}><input type="radio" name="record-state" checked={state === item} onChange={() => setState(item)} /><span>{item}</span></label>)}
+        <label className="filter-option"><input type="radio" name="record-state" checked={state === "All states"} onChange={() => setState("All states")} /><span>All states</span></label>
+      </section>
+      <section className="filter-group">
+        <h2>Record type</h2>
+        <label className="form-label" htmlFor="record-type">Type</label>
+        <select id="record-type" value={type} onChange={event => setType(event.target.value)}>{researchTypes.map(item => <option key={item}>{item}</option>)}</select>
+      </section>
+    </aside>
+    <section className="results-column" aria-labelledby="records-heading">
+      <h1 id="records-heading">Records</h1>
+      <form className="home-search" role="search" onSubmit={event => event.preventDefault()}>
+        <label htmlFor="records-query">Search records</label>
+        <input id="records-query" value={query} onChange={event => setQuery(event.target.value)} placeholder="Title, author, keyword or DOI" />
+      </form>
+      <div className="results-toolbar"><span className="results-count">{results.length} {results.length === 1 ? "result" : "results"}{query ? ` for “${query}”` : ""}</span><span className="toolbar-controls">Summary</span></div>
+      <PubmedResultList records={results} />
+      <p className="admin-publication-note">Manuscripts and journal publications are published by OBRC administrators. Public submission is not available. <Link href="/contact">Contact OBRC</Link> for enquiries.</p>
+    </section>
   </div>;
 }
