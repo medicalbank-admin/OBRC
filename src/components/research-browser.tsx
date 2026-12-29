@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { recordStates, researchRecords, researchTypes } from "@/data/research";
-import { StateBadge, PubmedResultList } from "@/components/repository-ui";
+import { PubmedResultList } from "@/components/repository-ui";
 
 export function ResearchBrowser() {
   const [query, setQuery] = useState("");
